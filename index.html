@@ -1,1 +1,185 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DODC | A+ Checklist</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body><main><header><p class="eyebrow">DODC / TRADE EXECUTION</p><h1>A+ Setup Checklist</h1><p>MNQ · Confirm every condition before considering entry.</p></header><section class="panel"><div class="top"><strong id="status" aria-live="polite">WAIT · 0/5</strong><button id="reset" type="button">Reset session</button></div><progress id="progress" max="5" value="0"></progress><fieldset><legend>Trade direction</legend><label class="choice"><input type="radio" name="direction" value="long"> Long</label><label class="choice"><input type="radio" name="direction" value="short"> Short</label></fieldset><details><summary>Pre-market context · TradeSea / Discord</summary><p>15m: VWAP and ZigZag for trend and structure. 5m: refine context around VWAP and key levels. Gamma Chart: mark GEX, POC, VAH and VAL. Bookmap: locate resting liquidity. 2m then 1m: refine entry structure.</p></details></section><section id="steps" aria-label="Five confirmations"></section><section class="panel"><h2>Execution & risk</h2><p>Define entry, invalidation and realistic target. MNQ point value: $2 per contract. Include estimated round-trip fees and slippage.</p><div class="fields"><label>Entry<input id="entry" type="number" step="0.25"></label><label>Stop<input id="stop" type="number" step="0.25"></label><label>Target<input id="target" type="number" step="0.25"></label><label>Contracts<input id="qty" type="number" min="1" step="1" value="1"></label><label>Estimated costs / contract ($)<input id="cost" type="number" min="0" step="0.01" placeholder="Enter estimate"></label><label>Remaining risk allowance ($)<input id="limit" type="number" min="0" max="600" value="600"></label></div><p id="risk" aria-live="polite">Enter trade details.</p><label class="check"><input id="discipline" type="checkbox"> Entry structure confirmed; no chasing, FOMO or revenge trading; account limits checked.</label><strong id="decision" aria-live="polite">WAIT — incomplete setup</strong></section><footer>Manual confirmation tool, not a trade signal. Stops may slip; actual losses can exceed estimates. Session inputs are saved only in this browser.</footer></main></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DODC — A+ Checklist</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #12171b;
+      color: #e8eef5;
+      font-family: system-ui, sans-serif;
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0 0 24px;
+    }
+
+    .checklist__step {
+      background: #182129;
+      border: 1px solid #35414d;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .checklist__title {
+      color: #9ac9f5;
+      font-size: 18px;
+      margin: 0 0 14px;
+    }
+
+    .checklist__label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .checklist__checkbox {
+      width: 20px;
+      height: 20px;
+      margin: 3px 0 0;
+      flex-shrink: 0;
+      accent-color: #4ade80;
+      cursor: pointer;
+    }
+
+    .checklist__step:has(input:checked) {
+      border-color: #4ade80;
+    }
+
+    .checklist__label:has(input:checked) {
+      color: #86efac;
+    }
+
+    @media screen and (max-width: 480px) {
+      main {
+        margin: 20px auto;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .checklist__step {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="checklist">
+    <h1>DODC — 5-Step A+ Checklist</h1>
+
+    <section class="checklist__step">
+      <h2 class="checklist__title">01 · Location</h2>
+
+      <label class="checklist__label">
+        <input
+          class="checklist__checkbox"
+          type="checkbox"
+          id="location"
+        >
+        <span>
+          Price reaches a meaningful Volume Profile
+          or GEX level (POC, VAH, VAL or gamma level).
+        </span>
+      </label>
+    </section>
+
+    <section class="checklist__step">
+      <h2 class="checklist__title">02 · Reaction</h2>
+
+      <label class="checklist__label">
+        <input
+          class="checklist__checkbox"
+          type="checkbox"
+          id="reaction"
+        >
+        <span>
+          Look for absorption bubbles, rejection
+          wicks or price stalling.
+        </span>
+      </label>
+    </section>
+
+    <section class="checklist__step">
+      <h2 class="checklist__title">03 · Aggression</h2>
+
+      <label class="checklist__label">
+        <input
+          class="checklist__checkbox"
+          type="checkbox"
+          id="aggression"
+        >
+        <span>
+          Footprint shows aggression in the intended
+          trade direction with corresponding price
+          progress.
+        </span>
+      </label>
+    </section>
+
+    <section class="checklist__step">
+      <h2 class="checklist__title">04 · Tape &amp; CVD</h2>
+
+      <label class="checklist__label">
+        <input
+          class="checklist__checkbox"
+          type="checkbox"
+          id="tape"
+        >
+        <span>
+          Tape accelerates and CVD supports
+          the intended direction.
+        </span>
+      </label>
+    </section>
+
+    <section class="checklist__step">
+      <h2 class="checklist__title">05 · Bookmap</h2>
+
+      <label class="checklist__label">
+        <input
+          class="checklist__checkbox"
+          type="checkbox"
+          id="bookmap"
+        >
+        <span>
+          Liquidity behavior supports
+          the intended direction.
+        </span>
+      </label>
+    </section>
+
+  </main>
+
+  <script>
+    const checkboxes = document.querySelectorAll(
+      ".checklist__checkbox"
+    );
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+  </script>
+</body>
+</html>
